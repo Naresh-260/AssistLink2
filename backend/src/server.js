@@ -98,10 +98,9 @@ io.on('connection', (socket) => {
   socket.on('stop_typing', (data) => socket.to(data.roomId).emit('user_stop_typing', { userId: data.userId }));
   socket.on('disconnect',  ()     => console.log(`🔌 Disconnected: ${socket.id}`));
 });
-
 // ── START ──
 const PORT = process.env.PORT || 3001;
-server.listen(PORT, () => {
+server.listen(PORT, '0.0.0.0', () => {
   console.log(`\n🚀 AssistLink API → http://localhost:${PORT}`);
   console.log(`📡 Socket.IO ready`);
   console.log(`🌍 Env: ${process.env.NODE_ENV || 'development'}\n`);
